@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar and #start). -->
+  <title>Vad kommer sen? – mönster med Kotten</title>
+  <meta name="description" content="Mönster med Kotten för förskolan: vad kommer sen på pärlbandet, tåget och staketet, vad fattas, ljudmönster med trumma och klapp, och gör ett eget mönster.">
+  <meta name="theme-color" content="#d4602a">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="icon-button" id="home" type="button" aria-label="Tillbaka till bilderna" hidden>🏠</button>
+      <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" hidden></div>
+      <button class="icon-button" id="speak" type="button" aria-label="Säg det igen">🗣️</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten and four pictures – nothing to read -->
+    <section class="screen" id="start">
+      <div class="hello">
+        <button class="kotten-button" id="hello" type="button" aria-label="Kotten säger hej"><img src="kotten/hej.svg" alt="Kotten vinkar"></button>
+        <p class="bubble" id="hello-text">Hej! Jag är Kotten. Jag älskar mönster. Tryck på en bild, så börjar vi!</p>
+      </div>
+      <div class="menu" id="menu"></div>
+      <div class="necklace" id="necklace" aria-live="polite"></div>
+      <p class="trains">Tränar: mönster – matematik i Lpfö 18</p>
+      <details class="adult" id="adult">
+        <summary>För vuxna</summary>
+        <p class="free"><b>Gratis – ingen reklam, inga köp, inget sparas utanför enheten.</b></p>
+        <p id="today" class="today"></p>
+        <p><b>Vad barnet övar:</b> att se ett mönster och fortsätta det – med färg, form, storlek, bilder och ljud. Mönstren växer försiktigt: först två saker som byter av varandra (röd, blå, röd, blå), sedan två lika och en annan (AAB, ABB), sedan tre olika (ABC). Barnet hittar också det som fattas mitt i ett mönster och gör sina egna mönster som Kotten fortsätter.</p>
+        <p><b>Lpfö 18, matematik:</b> förskolan ska ge varje barn förutsättningar att utveckla sin förmåga att urskilja, uttrycka, undersöka och använda matematiska begrepp och sambanden mellan begreppen – här mönster, form, färg och storlek – och att föra och följa resonemang. Att se vad som kommer igen och fortsätta det är en grund för att se samband, räkna och tänka i steg.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Säg mönstret högt tillsammans, gärna rytmiskt: ”röd, blå, röd, blå …” – vad kommer sen?</li>
+          <li>Leta mönster i vardagen: randiga tröjor, staket, plattor på trottoaren, pärlplattor.</li>
+          <li>Gör ljudmönster med kroppen: klapp, stamp, klapp, stamp – och låt barnet hitta på ett eget som du fortsätter.</li>
+        </ul>
+        <p>Allt läses upp av Kotten och visas med bilder – barnet behöver inte kunna läsa. Barnet kan trycka eller dra. Fel kostar ingenting: Kotten ger en ledtråd, och efter två försök visar Kotten svaret. Ingen tid och inga poäng att förlora. Varje klart mönster ger en pärla till Kottens pärlband.</p>
+        <p>Inga konton och inga uppgifter om barnet. Det enda som sparas är hur långt barnet kommit och dagens omgångar, och bara på den här enheten.</p>
+        <p>Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+        <p>Kotten är Skolappars figur. Bilderna är ritade för Skolappar; pärlor, tåg, staket och spår är ritade i koden.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A task: the pattern, the choices, and Kotten saying what to do -->
+    <section class="screen" id="task" hidden>
+      <div class="stage" id="stage"></div>
+      <div class="say">
+        <button class="kotten-button small" id="kotten-btn" type="button" aria-label="Kotten"><img class="kotten" id="kotten" src="kotten/vantar.svg" alt="Kotten"></button>
+        <p class="bubble" id="prompt" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, and one big way on -->
+    <section class="screen" id="done" hidden>
+      <div class="hero">
+        <img class="kotten big" src="kotten/jublar.svg" alt="Kotten jublar">
+        <div class="reward" id="reward" aria-hidden="true"></div>
+      </div>
+      <div class="won" id="won"></div>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻ <span>En gång till</span></button>
+        <button class="secondary" id="back" type="button" aria-label="Tillbaka till bilderna">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

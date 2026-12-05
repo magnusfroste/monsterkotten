@@ -1,0 +1,11 @@
+{
+  "name": "Vad kommer sen? – mönster med Kotten",
+  "short_name": "Vad kommer sen?",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f1e3",
+  "theme_color": "#d4602a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
